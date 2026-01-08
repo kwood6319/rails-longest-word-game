@@ -1,0 +1,18 @@
+<h1> Result </h1>
+<% letters = @letters.join(", ") %>
+<% check = @letters.join(", ").chars %>
+<% error = 0 %>
+
+<p> Your letters were: <%= letters %> <br> </p>
+<p> Your word was: <%= @word.upcase! %> <br> </p>
+
+
+<% @word.chars.each do |character| %>
+  <% if check.include?(character) %>
+    <% index = check.index(character) %>
+    <% check.delete_at(index) %>
+  <% else %>
+    <p> Sorry, <%= character %> is not included in <%= letters %>. </p>
+    <% error += 1 %>
+  <% end %>
+<% end %>

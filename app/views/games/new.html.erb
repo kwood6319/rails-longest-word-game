@@ -1,0 +1,20 @@
+<div class= "container">
+<h1>New Game</h1>
+  <div class="row">
+    <% @letters.each do |letter| %>
+      <div class="col-1 text-center border p-2 m-1 rounded"> <%= letter %> </div>
+    <% end %>
+  </div>
+
+  <div>
+    <form action="/score" method="post" data-turbo="false">
+      <div class="mb-3">
+        <label for="word" class="form-label mt-3">Enter your word:</label>
+        <input type="text" class="form-control" id="word" name="word" required>
+      </div>
+      <input type="hidden" name="authenticity_token" value="<%= form_authenticity_token %>">
+      <input type="hidden" name="letters" value="<%= @letters.join %>">
+      <button type="submit" class="btn btn-primary">Submit</button>
+    </form>
+  </div>
+</div>
