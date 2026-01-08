@@ -3,6 +3,8 @@
 <% check = @letters.join(", ").chars %>
 <% error = 0 %>
 
+<% url = "https://dictionary.lewagon.com/" %>
+
 <p> Your letters were: <%= letters %> <br> </p>
 <p> Your word was: <%= @word.upcase! %> <br> </p>
 
@@ -15,4 +17,9 @@
     <p> Sorry, <%= character %> is not included in <%= letters %>. </p>
     <% error += 1 %>
   <% end %>
+<% end %>
+
+<% if error = 0 %>
+  <% new_url = "#{url}#{@word}"%>
+  <% URI.parse(new_url).read %>
 <% end %>
